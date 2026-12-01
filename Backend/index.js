@@ -11,8 +11,11 @@ require("dotenv").config();
 const app = express();
 app.use(express.json());
 app.use(cookieParser());
-app.use(cors());
-
+app.use(cors({
+  origin: "https://library-demo-gm2f.vercel.app",
+  credentials: true,
+  methods: ['get', 'post', 'delete', 'put', 'option']
+}))
 connectDB();
 
 app.use('/api/v1/user', userRouter);
